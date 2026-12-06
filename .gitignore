@@ -1,0 +1,9 @@
+app
+*.exe
+*.txt
+check_const
+check_compare
+bin/
+obj/
+*.layout
+*.depend
