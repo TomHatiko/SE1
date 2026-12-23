@@ -1,10 +1,25 @@
+/*!
+ * @file
+ * @brief Заголовочный файл класса Complex
+ */
+
 #ifndef MY_COMPLEX_H
 #define MY_COMPLEX_H
 
 #include <iostream>
 
+/*!
+ * @brief Класс комплексного числа
+ */
 class Complex {
+    /*!
+     * @brief Действительная составляющая комплексного числа
+     */
     double re_;
+
+    /*!
+     * @brief Мнимая составляющая комплексного числа
+     */
     double im_;
 
 public:
