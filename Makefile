@@ -1,8 +1,9 @@
+SHELL = cmd.exe
 CXX = g++
 CXXFLAGS = -Wall -Wextra
 
-TARGET = complex.exe
-OBJ = testcmp.o mycomplex.o
+TARGET = bin/complex.exe
+OBJ = bin/obj/testcmp.o bin/obj/mycomplex.o
 
 .PHONY: all clean
 
@@ -11,11 +12,12 @@ all: $(TARGET)
 $(TARGET): $(OBJ)
 	$(CXX) $(OBJ) -o $(TARGET)
 
-testcmp.o: testcmp.cpp mycomplex.h
-	$(CXX) $(CXXFLAGS) -c testcmp.cpp -o testcmp.o
+bin/obj/%.o: %.cpp mycomplex.h | bin/obj
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-mycomplex.o: mycomplex.cpp mycomplex.h
-	$(CXX) $(CXXFLAGS) -c mycomplex.cpp -o mycomplex.o
+bin/obj:
+	if not exist bin\obj mkdir bin\obj
 
 clean:
-	del /Q $(OBJ) $(TARGET)
+	if exist bin\obj\*.o del /Q bin\obj\*.o
+	if exist bin\complex.exe del /Q bin\complex.exe
